@@ -266,7 +266,7 @@ if page == "Dashboard":
             f'<div class="metric">{pct}%</div>',
             unsafe_allow_html=True
         )
-        st.progress(pct / 100 if total else 0)
+        st.progress(max(0.0, min(1.0, pct / 100)) if total else 0.0)
         st.caption(f"{count} of {total} habits completed")
         st.markdown('</div>', unsafe_allow_html=True)
 
